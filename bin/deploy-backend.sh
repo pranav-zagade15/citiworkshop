@@ -36,7 +36,7 @@ echo ""
 
 # Set up PATH and AWS region
 export PATH="$HOME/.local/bin:$PATH"
-export AWS_REGION=${AWS_REGION:-us-east-1}
+export AWS_REGION=${AWS_REGION:-ap-south-1}
 
 # Verify required dependencies
 terraform --version > /dev/null 2>&1 || { echo "ERROR: 'terraform' is missing. Aborting..."; exit 1; }
@@ -61,7 +61,9 @@ if [ "$ENVIRONMENT" = "aws" ]; then
     echo "INFO: Using AWS deployment (terraform)..."
 
     # Setup participant if config is missing
-    $SCRIPT_DIR/setup-participant.sh
+    if [ ! -f "$ENVIRONMENT_CONFIG" ]; then
+        $SCRIPT_DIR/setup-participant.sh
+    fi
 
     # Load participant-specific configuration if available
     if [ -f "$ENVIRONMENT_CONFIG" ]; then
@@ -77,6 +79,7 @@ else
     export AWS_ACCESS_KEY_ID=test
     export AWS_SECRET_ACCESS_KEY=test
     export AWS_REGION=us-east-1
+    export TF_VAR_aws_region=us-east-1
     unset AWS_SESSION_TOKEN
 
     BUCKET_NAME="coding-workshop-tfstate-${PARTICIPANT_ID:-abcd1234}"
@@ -88,7 +91,7 @@ fi
 # Initialize Terraform with backend configuration
 if [ -n "$PARTICIPANT_ID" ]; then
     echo "INFO: Using custom backend configuration..."
-    terraform init -reconfigure -backend-config="bucket=coding-workshop-tfstate-${PARTICIPANT_ID:-abcd1234}" -backend-config="region=${AWS_REGION:-us-east-1}"
+    terraform init -reconfigure -backend-config="bucket=coding-workshop-tfstate-${PARTICIPANT_ID:-abcd1234}" -backend-config="region=${AWS_REGION:-ap-south-1}"
 else
     echo "WARNING: No backend.config found. Using default backend configuration."
     echo "INFO: For multi-participant workshops, run: ./bin/setup-participant.sh"

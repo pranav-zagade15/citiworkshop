@@ -4,16 +4,28 @@ variable "aws_project" {
   default     = "coding-workshop"
 }
 
+variable "aws_region" {
+  description = "The AWS region where workshop resources are deployed."
+  type        = string
+  default     = "ap-south-1"
+}
+
 variable "aws_bucket" {
   description = "The AWS S3 bucket name for terraform state storage."
   type        = string
-  default     = "coding-workshop-us-east-1-abcd1234"
+  default     = "coding-workshop-tfstate-abcd1234"
 }
 
 variable "aws_app_code" {
   description = "The AWS application unique code."
   type        = string
   default     = "abcd1234"
+}
+
+variable "aws_app_registry_enabled" {
+  description = "Look up a pre-created Service Catalog AppRegistry application for tagging."
+  type        = bool
+  default     = false
 }
 
 variable "aws_vpc_id" {

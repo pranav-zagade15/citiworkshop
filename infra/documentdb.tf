@@ -18,7 +18,7 @@ resource "aws_docdb_cluster" "this" {
   skip_final_snapshot             = true
   storage_encrypted               = true
   db_subnet_group_name            = element(aws_docdb_subnet_group.this.*.name, count.index)
-  vpc_security_group_ids          = data.aws_security_groups.this.ids
+  vpc_security_group_ids          = local.vpc_security_group_ids
   enabled_cloudwatch_logs_exports = ["audit", "profiler"]
 
   serverless_v2_scaling_configuration {

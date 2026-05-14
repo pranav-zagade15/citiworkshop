@@ -23,7 +23,7 @@ module "lambda" {
     npm_requirements = try(each.value.npm_requirements, null)
   }]
 
-  vpc_security_group_ids = data.aws_security_groups.this.ids
+  vpc_security_group_ids = local.vpc_security_group_ids
   vpc_subnet_ids         = local.public_subnet_ids
   attach_network_policy  = true
 
@@ -77,7 +77,7 @@ resource "aws_sqs_queue" "this" {
 }
 
 resource "null_resource" "hot_reload" {
-  for_each = {for k, v in local.function_names : k => v if data.aws_caller_identity.this.id == "000000000000"}
+  for_each = { for k, v in local.function_names : k => v if data.aws_caller_identity.this.id == "000000000000" }
 
   triggers = {
     source_code_hash = module.lambda[each.key].lambda_function_source_code_hash

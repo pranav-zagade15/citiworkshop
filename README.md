@@ -7,7 +7,7 @@ solves a theoretical business problem.
 ## Getting Started
 
 Navigate to [Coding Workshop - Main Guide](./docs/README.md) to get started.
-
+ 
 ## Coding Workshop Example
 
 Coding workshop organizer(s) will provide instructions to follow by email. Here

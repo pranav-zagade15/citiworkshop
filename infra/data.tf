@@ -59,13 +59,18 @@ data "aws_security_groups" "this" {
   }
 }
 
+data "aws_security_group" "default" {
+  vpc_id = data.aws_vpc.this.id
+  name   = "default"
+}
+
 data "aws_service_principal" "cloudfront" {
   service_name = "cloudfront"
   region       = data.aws_region.this.region
 }
 
 data "aws_servicecatalogappregistry_application" "this" {
-  count  = data.aws_caller_identity.this.id != "000000000000" && try(var.aws_app_code, null) != null ? 1 : 0
+  count  = data.aws_caller_identity.this.id != "000000000000" && var.aws_app_registry_enabled ? 1 : 0
   id     = format("%s-%s", var.aws_project, var.aws_app_code)
   region = data.aws_region.this.region
 }

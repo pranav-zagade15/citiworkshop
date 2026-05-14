@@ -1,42 +1,482 @@
-#root {
-  max-width: 1280px;
+.app-shell {
+  min-height: 100vh;
+  color: #101828;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(37, 91, 227, 0.12), transparent 34rem),
+    linear-gradient(180deg, #f9fbff 0%, #f4f7fb 34%, #eef3f9 100%);
+}
+
+.topbar {
+  z-index: 20;
+  border-bottom: 1px solid rgba(178, 193, 214, 0.72);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.brand-lockup {
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 70px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08);
+}
+
+.role-chip {
+  color: #063b9e;
+  font-weight: 700;
+  text-transform: capitalize;
+  background-color: #edf3ff;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #255be3, #063b9e);
+}
+
+.workspace-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+}
+
+.workspace-main {
+  min-width: 0;
+}
+
+.side-nav {
+  position: sticky;
+  top: 92px;
+  min-height: calc(100vh - 116px);
+  margin: 24px 0 24px 24px;
+  padding: 22px;
+  border-color: rgba(184, 200, 223, 0.9);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 22px 52px rgba(16, 24, 40, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.nav-button {
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: #475467;
+  border-radius: 8px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.nav-button.active,
+.mobile-nav .active {
+  color: #063b9e;
+  background: linear-gradient(135deg, #eef4ff 0%, #ffffff 100%);
+  box-shadow: inset 3px 0 0 #255be3;
+}
+
+.nav-button:hover,
+.mobile-nav button:hover {
+  color: #063b9e;
+  background-color: #f3f7ff;
+  transform: translateX(1px);
+}
+
+.side-nav-footer {
+  margin-top: auto;
+  padding: 14px;
+  border: 1px solid #d9e2ef;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(37, 91, 227, 0.08), rgba(215, 25, 32, 0.04)),
+    #ffffff;
+}
+
+.mobile-nav {
+  margin: 16px 16px 0;
+  padding: 8px;
+  overflow-x: auto;
+  border-color: #d9e2ef;
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+.page-container {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.login-wrap {
+  position: relative;
+  display: grid;
+  min-height: calc(100vh - 132px);
+  padding: 32px 0;
+  place-items: center;
+}
+
+.login-wrap::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background-image:
+    linear-gradient(rgba(37, 91, 227, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 91, 227, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+.login-panel {
+  position: relative;
+  width: min(100%, 920px);
+  padding: 34px;
+  overflow: hidden;
+  border-color: rgba(184, 200, 223, 0.85);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(247, 250, 255, 0.86)),
+    #ffffff;
+  box-shadow: 0 30px 80px rgba(16, 24, 40, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.login-panel::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  content: '';
+  background: linear-gradient(90deg, #255be3 0%, #255be3 72%, #d71920 72%, #d71920 100%);
+}
+
+.login-content {
+  position: relative;
+}
+
+.login-logo {
+  width: 112px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 440px;
   margin: 0 auto;
-  padding: 2rem;
+}
+
+.role-login-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 190px;
+  cursor: pointer;
+  border: 1px solid #d9e2ef;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: 0 14px 34px rgba(16, 24, 40, 0.06);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.role-login-card .MuiCardActions-root {
+  padding: 0 18px 18px;
+}
+
+.role-login-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  color: #255be3;
+  place-items: center;
+  border: 1px solid #dce7ff;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #edf3ff 0%, #ffffff 100%);
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.role-login-icon svg {
+  font-size: 30px;
+}
+
+.role-login-card:hover,
+.role-login-card:focus-visible {
+  border-color: rgba(37, 91, 227, 0.6);
+  outline: none;
+  background:
+    linear-gradient(135deg, rgba(37, 91, 227, 0.08) 0%, rgba(215, 25, 32, 0.06) 100%),
+    #ffffff;
+  box-shadow: 0 22px 48px rgba(37, 91, 227, 0.18);
+  transform: translateY(-4px);
+}
+
+.role-login-card:hover .role-login-icon,
+.role-login-card:focus-visible .role-login-icon {
+  color: #ffffff;
+  background: linear-gradient(135deg, #255be3 0%, #063b9e 100%);
+  transform: scale(1.04);
+}
+
+.role-login-card[aria-disabled='true'] {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.demo-account-note {
+  border-color: #c9d8f0;
+}
+
+.hero-panel,
+.metric-tile,
+.module-card {
+  border-color: #d9e2ef;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  box-shadow: 0 14px 34px rgba(16, 24, 40, 0.06);
+}
+
+.hero-panel {
+  position: relative;
+  padding: 28px;
+  overflow: hidden;
+  border-top: 4px solid #255be3;
+}
+
+.hero-panel::after {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 160px;
+  height: 4px;
+  content: '';
+  background: #d71920;
+}
+
+.metric-tile {
+  height: 100%;
+  padding: 22px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.metric-tile:hover {
+  border-color: #b8c8df;
+  box-shadow: 0 20px 46px rgba(37, 91, 227, 0.12);
+  transform: translateY(-2px);
+}
+
+.metric-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  color: #255be3;
+  place-items: center;
+  border-radius: 8px;
+  background-color: #edf3ff;
+}
+
+.trend-chip {
+  align-self: flex-start;
+  color: #063b9e;
+  font-weight: 700;
+  background-color: #edf3ff;
+}
+
+.module-card {
+  height: 100%;
+  padding: 22px;
+  overflow: hidden;
+}
+
+.module-card[role='button'] {
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.module-card[role='button']:hover {
+  border-color: #255be3;
+  box-shadow: 0 18px 42px rgba(37, 91, 227, 0.14);
+  transform: translateY(-2px);
+}
+
+.module-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  color: #255be3;
+  place-items: center;
+  border-radius: 8px;
+  background-color: #edf3ff;
+}
+
+.table-panel {
+  padding: 22px;
+  border-color: #d9e2ef;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  box-shadow: 0 14px 34px rgba(16, 24, 40, 0.06);
+}
+
+.table-panel .MuiTableContainer-root {
+  max-height: 520px;
+  border: 1px solid #e8eef7;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.table-panel .MuiTableHead-root .MuiTableCell-root {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.table-panel .MuiTableRow-hover:hover {
+  background-color: #f6f9ff;
+}
+
+.table-panel .MuiTablePagination-root {
+  border-top: 1px solid #e8eef7;
+}
+
+.status-filter {
+  min-width: 180px;
+}
+
+.rating-field {
+  min-width: 180px;
+  padding: 8px 0;
+}
+
+.insight-bar {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: #e8eef7;
+}
+
+.insight-bar-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #255be3, #d71920);
+}
+
+.readiness-progress {
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 999px;
+}
+
+.dialog-panel {
+  border: 1px solid #d9e2ef;
+  border-radius: 10px;
+  box-shadow: 0 28px 72px rgba(16, 24, 40, 0.22);
+}
+
+.dialog-panel .MuiDialogTitle-root {
+  padding: 22px 24px 12px;
+  font-weight: 760;
+}
+
+.dialog-panel .MuiDialogContent-root {
+  padding: 12px 24px 20px;
+}
+
+.dialog-panel .MuiDialogActions-root {
+  padding: 16px 24px 22px;
+  border-top: 1px solid #e8eef7;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 96px;
+  padding: 22px;
   text-align: center;
+  place-items: center;
+  border: 1px dashed #c9d8f0;
+  border-radius: 8px;
+  background-color: #f8fbff;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+@media (max-width: 1024px) {
+  .workspace-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .side-nav {
+    margin-left: 16px;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+@media (max-width: 767px) {
+  .toolbar {
+    min-height: 64px;
   }
-}
 
-.card {
-  padding: 2em;
-}
+  .brand-logo {
+    width: 62px;
+    height: 34px;
+  }
 
-.read-the-docs {
-  color: #888;
+  .workspace-shell {
+    display: block;
+  }
+
+  .side-nav {
+    display: none;
+  }
+
+  .page-container {
+    padding: 16px 16px 28px;
+  }
+
+  .login-panel {
+    padding: 28px 18px;
+  }
+
+  .hero-panel,
+  .table-panel,
+  .metric-tile,
+  .module-card {
+    padding: 18px;
+  }
+
+  .table-panel .MuiTableContainer-root {
+    max-height: none;
+  }
+
+  .mobile-nav .MuiStack-root {
+    width: max-content;
+  }
 }

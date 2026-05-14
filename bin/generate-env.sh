@@ -50,7 +50,7 @@ if [ -f "$PARTICIPANT_CONFIG" ]; then
 fi
 
 # Detect environment (local with LocalStack or AWS)
-if curl -s http://localhost:4566/_localstack/health > /dev/null 2>&1; then
+if [ ! -f "$PARTICIPANT_CONFIG" ] && curl -s http://localhost:4566/_localstack/health > /dev/null 2>&1; then
     # LocalStack is running — use it
     ENVIRONMENT="local"
     export AWS_ENDPOINT_URL="http://localhost:4566"
@@ -69,22 +69,17 @@ fi
 # Initialize terraform with the correct backend so outputs come from the right state
 terraform init -reconfigure \
     -backend-config="bucket=$BUCKET_NAME" \
-    -backend-config="region=${AWS_REGION:-us-east-1}" \
+    -backend-config="region=${AWS_REGION:-ap-south-1}" \
     > /dev/null 2>&1
 
 # Retrieve API base URL from Terraform outputs
 ALL_OUTPUTS=$(terraform output -json 2>/dev/null || echo "{}")
-API_BASE_URL=$(echo "$ALL_OUTPUTS" | grep -o '"api_base_url":{[^}]*}' | grep -o '"value":"[^"]*"' | cut -d'"' -f4 || echo "")
+API_BASE_URL=$(terraform output -raw api_base_url 2>/dev/null || echo "")
 
 if [ -z "$ALL_OUTPUTS" ] || [ "$ALL_OUTPUTS" = "{}" ]; then
     echo "WARNING: Could not get outputs from Terraform"
     echo "Make sure infrastructure is deployed first with: ./bin/deploy-backend.sh"
     exit 1
-fi
-
-# Fallback using terraform output -raw (suppress stderr warnings)
-if [ -z "$API_BASE_URL" ]; then
-    API_BASE_URL=$(terraform output -raw api_base_url 2>/dev/null || echo "")
 fi
 
 # Handle empty API base URL (valid for local development - uses direct Lambda URLs)

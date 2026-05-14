@@ -8,13 +8,17 @@ locals {
     for rt in data.aws_route_table.this :
     rt.id if length([for route in rt.routes : route if startswith(route.gateway_id, "igw-")]) > 0
   ]
-  public_subnet_ids = sort(distinct(flatten([
+  route_table_public_subnet_ids = sort(distinct(flatten([
     for rt_id in local.public_route_table_ids : [
       for assoc in data.aws_route_table.this[rt_id].associations :
       assoc.subnet_id if assoc.subnet_id != ""
     ]
   ])))
+  public_subnet_ids  = length(local.route_table_public_subnet_ids) > 0 ? local.route_table_public_subnet_ids : sort(data.aws_subnets.this.ids)
   private_subnet_ids = sort(tolist(setsubtract(data.aws_subnets.this.ids, local.public_subnet_ids)))
+  vpc_security_group_ids = length(data.aws_security_groups.this.ids) > 0 ? data.aws_security_groups.this.ids : [
+    data.aws_security_group.default.id
+  ]
   java_dirs = [
     for file in fileset(format("%s/../backend", path.module), "*/pom.xml") :
     dirname(file) if !startswith(dirname(file), "_") && !startswith(dirname(file), ".")
