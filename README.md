@@ -1,4 +1,4 @@
-# Coding Workshop
+
 
 The goal of this coding workshop is to enable and assess the hands-on skills
 of participants through development of a practical technical solution that
